@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAINEL SILVA</title>
+    <style>
+        :root {
+            --primary-gold: #ffcc00;
+            --dark-bg: #0a0a0a;
+            --panel-bg: #141414;
+            --border-color: #2a2a2a;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* TELA DE LOGIN */
+        #login-screen {
+            width: 320px;
+            background-color: var(--panel-bg);
+            border: 2px solid var(--primary-gold);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(255, 204, 0, 0.15);
+        }
+
+        .input-key {
+            width: 90%;
+            background: #222;
+            border: 1px solid var(--border-color);
+            color: var(--primary-gold);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+            text-transform: uppercase;
+        }
+
+        /* PAINEL PRINCIPAL */
+        #painel {
+            display: none;
+            width: 350px;
+            background-color: var(--panel-bg);
+            border: 2px solid var(--primary-gold);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+            position: relative;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-gold);
+            letter-spacing: 2px;
+            margin-top: 0;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+        }
+
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+
+        .tab-btn {
+            background: #222;
+            border: 1px solid var(--border-color);
+            color: #888;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            flex: 1;
+            font-size: 0.8rem;
+        }
+
+        .tab-btn.active { border-color: var(--primary-gold); color: var(--primary-gold); }
+
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+
+        .option-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .switch { position: relative; display: inline-block; width: 40px; height: 20px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333; transition: .4s; border-radius: 20px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 14px; width: 14px;
+            left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--primary-gold); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        select, input[type="range"] {
+            width: 100%; background: #222; border: 1px solid var(--border-color);
+            color: white; padding: 5px; border-radius: 5px; margin-top: 5px;
+        }
+
+        .btn-action {
+            width: 100%;
+            background-color: var(--primary-gold);
+            color: black;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        #status-box {
+            display: none; margin-top: 15px; padding: 10px;
+            background: #000; border-left: 3px solid var(--primary-gold);
+            font-family: monospace; font-size: 0.8rem;
+        }
+
+        #btn-hide {
+            position: absolute; top: 10px; right: 10px;
+            background: none; border: none; color: #555; cursor: pointer; font-size: 11px;
+        }
+
+        #fab-show {
+            display: none; position: fixed; bottom: 20px; right: 20px;
+            width: 50px; height: 50px; background: var(--primary-gold);
+            border-radius: 50%; border: none; cursor: pointer; box-shadow: 0 0 10px gold;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2>SILVA LOGIN</h2>
+        <input type="text" id="key-input" class="input-key" placeholder="DIGITE SUA KEY">
+        <button class="btn-action" onclick="verificarKey()">ENTRAR</button>
+        <p id="error-msg" style="color: red; font-size: 0.8rem; margin-top: 10px; display: none;">KEY INVÁLIDA!</p>
+    </div>
+
+    <button id="fab-show" onclick="togglePainel(true)">S</button>
+
+    <div id="painel">
+        <button id="btn-hide" onclick="togglePainel(false)">[ ESCONDER ]</button>
+        <h2>PAINEL SILVA</h2>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('aimbot')">AIMBOT</button>
+            <button class="tab-btn" onclick="openTab('fps')">SISTEMA</button>
+        </div>
+
+        <div id="aimbot" class="content-section active">
+            <div class="option-row"><span>Ativar Aimbot</span><label class="switch"><input type="checkbox" class="mod-opt"><span class="slider"></span></label></div>
+            <label style="font-size: 0.8rem; color: #888;">Alvo do Tiro:</label>
+            <select id="aim-target" class="mod-opt">
+                <option value="head">CABEÇA</option>
+                <option value="neck">PESCOÇO</option>
+                <option value="chest">PEITO</option>
+            </select>
+            <div class="option-row" style="margin-top: 15px;"><span>No Recoil</span><label class="switch"><input type="checkbox" class="mod-opt"><span class="slider"></span></label></div>
+            <label style="font-size: 0.8rem; color: #888; margin-top: 10px; display: block;">SENSIBILIDADE</label>
+            <input type="range" min="0" max="360" value="50" class="mod-opt">
+        </div>
+
+        <div id="fps" class="content-section">
+            <div class="option-row"><span>FPS Max (120)</span><label class="switch"><input type="checkbox" class="mod-opt"><span class="slider"></span></label></div>
+            <div class="option-row"><span>Otimizar Processador</span><label class="switch"><input type="checkbox" class="mod-opt"><span class="slider"></span></label></div>
+            <div class="option-row"><span>Limpeza de Cache</span><label class="switch"><input type="checkbox" class="mod-opt"><span class="slider"></span></label></div>
+        </div>
+
+        <div id="status-box"></div>
+        <button id="btn-injetar" class="btn-action" style="margin-top: 20px;" onclick="iniciarInjecao()">INJETAR</button>
+    </div>
+
+    <script>
+        const KEYS_PERMITIDAS = [
+            "IPHONE-SILVAVP",
+            "ANDROID-SILVAVP",
+            "SILVAEMU-URIEL",
+            "SILVA-URIPANZÉ"
+        ];
+
+        function verificarKey() {
+            const input = document.getElementById('key-input').value.trim().toUpperCase();
+            if(KEYS_PERMITIDAS.includes(input)) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('painel').style.display = 'block';
+            } else {
+                const erro = document.getElementById('error-msg');
+                erro.style.display = 'block';
+                setTimeout(() => erro.style.display = 'none', 3000);
+            }
+        }
+
+        function openTab(tabName) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function togglePainel(show) {
+            document.getElementById('painel').style.display = show ? 'block' : 'none';
+            document.getElementById('fab-show').style.display = show ? 'none' : 'block';
+        }
+
+        function iniciarInjecao() {
+            const btn = document.getElementById('btn-injetar');
+            const status = document.getElementById('status-box');
+            btn.disabled = true;
+            btn.innerText = "INJETANDO CÓDIGO...";
+            status.style.display = "block";
+            status.innerHTML = "> Acessando arquivos...<br>> Injetando Módulos SILVA...";
+            
+            setTimeout(() => {
+                btn.innerText = "CÓDIGOS INJETADOS COM SUCESSO";
+                status.innerHTML += "<br>> Sucesso!";
+            }, 5000);
+        }
+
+        document.querySelectorAll('.mod-opt').forEach(item => {
+            item.addEventListener('change', () => {
+                const btn = document.getElementById('btn-injetar');
+                btn.disabled = false;
+                btn.innerText = "INJETAR";
+                document.getElementById('status-box').style.display = "none";
+            });
+        });
+    </script>
+</body>
+</html>
